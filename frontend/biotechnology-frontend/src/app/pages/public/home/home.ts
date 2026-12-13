@@ -22,7 +22,7 @@ interface HeroSlide {
 const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   { src: '/images/Slide1.jpg', alt: 'Biotechnology Centre' },
   { src: '/images/Slide3.jpg', alt: 'Biotechnology laboratory' },
-  { src: '/images/images.jpg', alt: 'Acacia senegal plant research' },
+  { src: '/images/images1.jpg', alt: 'Acacia senegal plant research' },
   { src: '/images/Slide55.jpg', alt: 'Centre facilities and equipment' },
   { src: '/images/Slide6.jpg', alt: 'Plant tissue culture laboratory' },
 ];
