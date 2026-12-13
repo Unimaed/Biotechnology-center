@@ -50,15 +50,11 @@ export const authGuard: CanActivateFn = async (
   return true;
 };
 
-export const guestGuard: CanActivateFn = async () => {
+export const guestGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
-  const authenticated =
-    auth.isAuthenticated() ||
-    await auth.restoreSession();
-
-  if (!authenticated) {
+  if (!auth.isAuthenticated()) {
     return true;
   }
 
@@ -69,11 +65,19 @@ export const guestGuard: CanActivateFn = async () => {
   ]);
 };
 
-export const roleGuard: CanActivateFn = (
+export const roleGuard: CanActivateFn = async (
   route
 ) => {
   const auth = inject(AuthService);
   const router = inject(Router);
+
+  const authenticated =
+    auth.isAuthenticated() ||
+    await auth.restoreSession();
+
+  if (!authenticated) {
+    return router.createUrlTree(['/login']);
+  }
 
   const allowedRoles =
     route.data['roles'] as AdminRole[] | undefined;

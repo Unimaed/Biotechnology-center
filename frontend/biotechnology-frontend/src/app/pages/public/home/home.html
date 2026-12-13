@@ -1,0 +1,124 @@
+<section class="hero" aria-label="Biotechnology Centre highlights">
+  <div class="hero-image-slot" aria-live="off">
+    @for (slide of heroSlides(); track slide.src; let i = $index) {
+      <img
+        [src]="slide.src"
+        [alt]="slide.alt"
+        [class.active]="i === currentSlide"
+        [attr.fetchpriority]="i === 0 ? 'high' : 'auto'"
+      >
+    }
+  </div>
+
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-content">
+    <div class="hero-actions">
+      <a routerLink="/about" class="button-primary">Discover the Centre</a>
+      <a routerLink="/facilities" class="button-outline">Explore Our Facilities</a>
+    </div>
+  </div>
+
+  @if (heroSlides().length > 1) {
+    <button class="slide-control slide-previous" type="button" aria-label="Previous slide" (click)="showPreviousSlide()">&#10094;</button>
+    <button class="slide-control slide-next" type="button" aria-label="Next slide" (click)="showNextSlide()">&#10095;</button>
+
+    <div class="slide-indicators" aria-label="Choose slideshow image">
+      @for (slide of heroSlides(); track slide.src; let i = $index) {
+        <button
+          type="button"
+          [class.active]="i === currentSlide"
+          [attr.aria-label]="'Show slide ' + (i + 1)"
+          [attr.aria-pressed]="i === currentSlide"
+          (click)="goToSlide(i)"
+        ></button>
+      }
+    </div>
+  }
+
+  <div class="hero-bottom">
+    <div class="container hero-bottom-content">
+      <span>BIOTECHNOLOGY</span>
+      <span>RESEARCH</span>
+      <span>INNOVATION</span>
+    </div>
+  </div>
+</section>
+
+<section class="intro-section reveal">
+  <div class="container intro-grid">
+    <div class="intro-visual">
+      <img src="/images/slide2.jpg" alt="North East Zonal Biotechnology Centre of Excellence" loading="lazy">
+    </div>
+    <div class="intro-content">
+      <span class="section-label">ABOUT THE CENTRE</span>
+      <h2>Introducing the Centre</h2>
+      <p>
+        The North East Zonal Biotechnology Centre of Excellence is located at the
+        University of Maiduguri, Maiduguri, Borno State, Nigeria.
+      </p>
+      <p>
+        The Centre advances biotechnology research, laboratory services, scientific
+        training and innovation across the North-East Region.
+      </p>
+      <a routerLink="/about" class="button-primary">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<section class="page-section alt reveal">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">EXPLORE</span>
+      <h2>What the Centre Offers</h2>
+    </div>
+    <div class="content-grid three">
+      <article class="info-card">
+        <h3>Research Projects</h3>
+        <p>Active, planned and completed biotechnology research at the Centre.</p>
+        <a routerLink="/research" class="button-outline">View Research</a>
+      </article>
+      <article class="info-card">
+        <h3>Publications</h3>
+        <p>Peer-reviewed articles, conference papers and technical reports.</p>
+        <a routerLink="/publications" class="button-outline">View Publications</a>
+      </article>
+      <article class="info-card">
+        <h3>Facilities</h3>
+        <p>Modern laboratories, equipment and scientific infrastructure.</p>
+        <a routerLink="/facilities" class="button-outline">View Facilities</a>
+      </article>
+      <article class="info-card">
+        <h3>News &amp; Updates</h3>
+        <p>Announcements and the latest happenings from the Centre.</p>
+        <a routerLink="/news" class="button-outline">Read News</a>
+      </article>
+      <article class="info-card">
+        <h3>Events</h3>
+        <p>Conferences, workshops, seminars and training programmes.</p>
+        <a routerLink="/events" class="button-outline">View Events</a>
+      </article>
+      <article class="info-card">
+        <h3>Gallery</h3>
+        <p>Photo gallery of the Centre, laboratories and activities.</p>
+        <a routerLink="/gallery" class="button-outline">View Gallery</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section reveal">
+  <div class="container contact-content">
+    <div>
+      <span class="section-label">GET IN TOUCH</span>
+      <h2>Contact the Centre</h2>
+      <p>North East Zonal Biotechnology Centre of Excellence, University of Maiduguri.</p>
+    </div>
+    <div class="contact-card">
+      <strong>North East Zonal Biotechnology Centre of Excellence</strong>
+      <span>University of Maiduguri</span>
+      <address>PMB 1069<br>Bama Road, Maiduguri<br>Borno State, Nigeria</address>
+      <a routerLink="/contact" class="button-primary">Contact Details</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,27 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>Gallery</h1>
+    <p>Photos of the Centre, laboratories and research activities.</p>
+  </div>
+</section>
+
+<section class="page-section reveal">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">PHOTO GALLERY</span>
+      <h2>Newly Established Bioinformatics Laboratory</h2>
+      <p class="gallery-caption">
+        Courtesy of the National Information Technology Development Agency
+        (NITDA) Intervention 2025.
+      </p>
+    </div>
+
+    <div class="gallery-grid">
+      @for (image of galleryImages(); track image.src) {
+        <div class="gallery-item">
+          <img [src]="image.src" [alt]="image.alt" loading="lazy">
+        </div>
+      }
+    </div>
+  </div>
+</section>

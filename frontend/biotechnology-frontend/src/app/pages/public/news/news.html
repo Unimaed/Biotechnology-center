@@ -1,0 +1,35 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>News &amp; Updates</h1>
+    <p>Announcements, research news and outreach stories from the Centre.</p>
+  </div>
+</section>
+
+<section class="page-section reveal">
+  <div class="container">
+    @if (loading()) {
+      <p class="center-lead">Loading news...</p>
+    } @else if (news().length === 0) {
+      <p class="center-lead">News articles will appear here once published.</p>
+    } @else {
+      <div class="news-list">
+        @for (article of news(); track article.id) {
+          <article class="news-card">
+            @if (article.image_url) {
+              <img [src]="mediaUrl(article.image_url)" [alt]="article.title" loading="lazy">
+            }
+            <div class="news-card-body">
+              @if (article.published_at) {
+                <span class="news-date">{{ article.published_at }}</span>
+              }
+              <h3>{{ article.title }}</h3>
+              @if (article.summary) {
+                <p class="news-summary">{{ article.summary }}</p>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

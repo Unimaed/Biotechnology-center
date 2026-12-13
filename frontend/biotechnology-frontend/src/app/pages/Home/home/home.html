@@ -43,6 +43,8 @@
           <a href="#postgraduate-research">Postgraduate Research</a>
           <a href="#training">Training</a>
           <a href="#protocols">Protocols</a>
+          <a href="#research-projects">Research Projects</a>
+          <a href="#publications">Publications</a>
           <a href="#challenges">Challenges</a>
           <a href="#programmes">Programmes</a>
           <a href="#contact">Contact</a>
@@ -68,7 +70,7 @@
     <!-- AUTOMATIC HOMEPAGE SLIDESHOW -->
     <section class="hero" aria-label="Biotechnology Centre highlights">
       <div class="hero-image-slot" aria-live="off">
-        @for (slide of heroSlides; track slide.src; let i = $index) {
+        @for (slide of heroSlides(); track slide.src; let i = $index) {
           <img
             [src]="slide.src"
             [alt]="slide.alt"
@@ -91,31 +93,33 @@
         </div>
       </div>
 
-      <button
-        class="slide-control slide-previous"
-        type="button"
-        aria-label="Previous slide"
-        (click)="showPreviousSlide()"
-      >&#10094;</button>
+      @if (heroSlides().length > 1) {
+        <button
+          class="slide-control slide-previous"
+          type="button"
+          aria-label="Previous slide"
+          (click)="showPreviousSlide()"
+        >&#10094;</button>
 
-      <button
-        class="slide-control slide-next"
-        type="button"
-        aria-label="Next slide"
-        (click)="showNextSlide()"
-      >&#10095;</button>
+        <button
+          class="slide-control slide-next"
+          type="button"
+          aria-label="Next slide"
+          (click)="showNextSlide()"
+        >&#10095;</button>
 
-      <div class="slide-indicators" aria-label="Choose slideshow image">
-        @for (slide of heroSlides; track slide.src; let i = $index) {
-          <button
-            type="button"
-            [class.active]="i === currentSlide"
-            [attr.aria-label]="'Show slide ' + (i + 1)"
-            [attr.aria-pressed]="i === currentSlide"
-            (click)="goToSlide(i)"
-          ></button>
-        }
-      </div>
+        <div class="slide-indicators" aria-label="Choose slideshow image">
+          @for (slide of heroSlides(); track slide.src; let i = $index) {
+            <button
+              type="button"
+              [class.active]="i === currentSlide"
+              [attr.aria-label]="'Show slide ' + (i + 1)"
+              [attr.aria-pressed]="i === currentSlide"
+              (click)="goToSlide(i)"
+            ></button>
+          }
+        </div>
+      }
 
       <div class="hero-bottom">
         <div class="container hero-bottom-content">
@@ -305,45 +309,15 @@
         </div>
 
         <div class="gallery-grid">
-          <div class="gallery-item">
-            <img
-              src="/Gallery/Slde45.jpeg"
-              alt="Bioinformatics Laboratory"
-              loading="lazy"
-            >
-          </div>
-
-          <div class="gallery-item">
-            <img
-              src="/Gallery/Slide46.jpeg"
-              alt="Bioinformatics Laboratory equipment"
-              loading="lazy"
-            >
-          </div>
-
-          <div class="gallery-item">
-            <img
-              src="/Gallery/Slide47.jpeg"
-              alt="Bioinformatics Laboratory workstations"
-              loading="lazy"
-            >
-          </div>
-
-          <div class="gallery-item">
-            <img
-              src="/Gallery/Slide48.jpeg"
-              alt="Bioinformatics research facilities"
-              loading="lazy"
-            >
-          </div>
-
-          <div class="gallery-item">
-            <img
-              src="/Gallery/Slide49.jpeg"
-              alt="Bioinformatics research facilities"
-              loading="lazy"
-            >
-          </div>
+          @for (image of galleryImages(); track image.src) {
+            <div class="gallery-item">
+              <img
+                [src]="image.src"
+                [alt]="image.alt"
+                loading="lazy"
+              >
+            </div>
+          }
         </div>
       </div>
     </section>
@@ -379,6 +353,44 @@
             laboratory services, scientific training and innovation.
           </p>
         </div>
+
+        @if (staffMembers().length > 0) {
+          <div class="staff-directory-grid">
+            @for (member of staffMembers(); track member.id) {
+              <article class="staff-profile-card">
+                <div class="staff-profile-photo">
+                  @if (member.photo_url) {
+                    <img
+                      [src]="mediaUrl(member.photo_url)"
+                      [alt]="member.first_name + ' ' + member.last_name"
+                      loading="lazy"
+                    >
+                  } @else {
+                    <span>{{ member.first_name[0] }}{{ member.last_name[0] }}</span>
+                  }
+                </div>
+
+                <div class="staff-profile-info">
+                  <h3>{{ member.first_name }} {{ member.last_name }}</h3>
+                  @if (member.position) {
+                    <p class="staff-role">{{ member.position }}</p>
+                  }
+                  @if (member.department_name) {
+                    <span class="staff-dept">{{ member.department_name }}</span>
+                  }
+                  @if (member.biography) {
+                    <p class="staff-bio">{{ member.biography }}</p>
+                  }
+                  @if (member.email) {
+                    <a class="staff-email" [href]="'mailto:' + member.email">
+                      {{ member.email }}
+                    </a>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        }
       </div>
     </section>
 
@@ -771,6 +783,119 @@
         </div>
       </div>
     </section>
+
+    <!-- DYNAMIC RESEARCH PROJECTS -->
+    @if (researchProjects().length > 0) {
+      <section class="research-directory-section reveal visible" id="research-projects">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-label">CENTRE RESEARCH PORTFOLIO</span>
+            <h2>Research Projects</h2>
+            <p>Active, planned, and completed biotechnology research projects at the Centre.</p>
+          </div>
+
+          <div class="research-directory-grid">
+            @for (project of researchProjects(); track project.id) {
+              <article class="research-card">
+                @if (project.cover_image_url) {
+                  <div class="research-card-cover">
+                    <img
+                      [src]="mediaUrl(project.cover_image_url)"
+                      [alt]="project.title"
+                      loading="lazy"
+                    >
+                  </div>
+                }
+
+                <div class="research-card-body">
+                  <div class="research-badges">
+                    <span class="research-status" [class]="project.status">{{ project.status }}</span>
+                    @if (project.funding_source) {
+                      <span class="research-funding">{{ project.funding_source }}</span>
+                    }
+                  </div>
+
+                  <h3>{{ project.title }}</h3>
+
+                  @if (project.summary || project.description) {
+                    <p>{{ project.summary || project.description }}</p>
+                  }
+
+                  <div class="research-meta">
+                    @if (project.lead_staff_name) {
+                      <span>Lead: {{ project.lead_staff_name }}</span>
+                    }
+                    @if (project.start_date || project.end_date) {
+                      <span>{{ project.start_date || '—' }} – {{ project.end_date || 'Present' }}</span>
+                    }
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- DYNAMIC PUBLICATIONS -->
+    @if (publications().length > 0) {
+      <section class="publications-directory-section reveal visible" id="publications">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-label">SCIENTIFIC OUTPUT</span>
+            <h2>Publications</h2>
+            <p>Peer-reviewed articles, conference papers, and technical reports from the Centre.</p>
+          </div>
+
+          <div class="publications-list">
+            @for (pub of publications(); track pub.id) {
+              <article class="publication-card">
+                <div class="pub-meta-top">
+                  @if (pub.publication_type) {
+                    <span class="pub-type">{{ pub.publication_type }}</span>
+                  }
+                  @if (pub.publication_date) {
+                    <span class="pub-date">{{ pub.publication_date }}</span>
+                  }
+                </div>
+
+                <h3>{{ pub.title }}</h3>
+
+                @if (pub.authors) {
+                  <p class="pub-authors">{{ pub.authors }}</p>
+                }
+
+                @if (pub.journal_or_publisher || pub.doi) {
+                  <p class="pub-venue">
+                    @if (pub.journal_or_publisher) {
+                      <strong>{{ pub.journal_or_publisher }}</strong>
+                    }
+                    @if (pub.doi) {
+                      <span> · DOI: {{ pub.doi }}</span>
+                    }
+                  </p>
+                }
+
+                @if (pub.abstract) {
+                  <p class="pub-abstract">{{ pub.abstract }}</p>
+                }
+
+                @if (pub.external_url) {
+                  <a
+                    class="pub-link"
+                    [href]="pub.external_url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Read Publication →
+                  </a>
+                }
+              </article>
+            }
+          </div>
+        </div>
+      </section>
+    }
 
     <!-- CHALLENGES -->
     <section class="challenges-section reveal" id="challenges">

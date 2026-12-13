@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import {
   FormBuilder,
   ReactiveFormsModule,
@@ -19,7 +19,7 @@ import { AuthService } from '../../core/auth/auth.service';
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
-export class Login {
+export class Login implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
@@ -27,6 +27,38 @@ export class Login {
 
   readonly loading = signal(false);
   readonly error = signal('');
+
+  ngOnInit(): void {
+    void this.redirectIfSessionExists();
+  }
+
+  private getPostLoginDestination(): string {
+    const returnUrl =
+      this.route.snapshot.queryParamMap.get('returnUrl');
+
+    const safeReturnUrl =
+      returnUrl?.startsWith('/') &&
+      !returnUrl.startsWith('//') &&
+      !returnUrl.startsWith('/change-password')
+        ? returnUrl
+        : '/dashboard';
+
+    return this.auth.mustChangePassword()
+      ? '/change-password'
+      : safeReturnUrl;
+  }
+
+  private async redirectIfSessionExists(): Promise<void> {
+    if (this.auth.isAuthenticated()) {
+      await this.router.navigateByUrl(this.getPostLoginDestination());
+      return;
+    }
+
+    const restored = await this.auth.restoreSession();
+    if (!restored || this.loading()) return;
+
+    await this.router.navigateByUrl(this.getPostLoginDestination());
+  }
 
   readonly form = this.fb.nonNullable.group({
     email: [
@@ -61,21 +93,7 @@ export class Login {
 
       await this.auth.login(email.trim(), password);
 
-      const returnUrl =
-        this.route.snapshot.queryParamMap.get('returnUrl');
-
-      const safeReturnUrl =
-        returnUrl?.startsWith('/') &&
-        !returnUrl.startsWith('//') &&
-        !returnUrl.startsWith('/change-password')
-          ? returnUrl
-          : '/dashboard';
-
-      const destination = this.auth.mustChangePassword()
-        ? '/change-password'
-        : safeReturnUrl;
-
-      await this.router.navigateByUrl(destination);
+      await this.router.navigateByUrl(this.getPostLoginDestination());
 
     } catch (error: unknown) {
       const apiError = error as {

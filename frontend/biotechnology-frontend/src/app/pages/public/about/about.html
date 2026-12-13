@@ -1,0 +1,214 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>About the Centre</h1>
+    <p>The North East Zonal Biotechnology Centre of Excellence at the University of Maiduguri.</p>
+  </div>
+</section>
+
+<section class="page-section reveal">
+  <div class="container intro-grid">
+    <div class="intro-visual">
+      <img src="/images/slide2.jpg" alt="North East Zonal Biotechnology Centre of Excellence" loading="lazy">
+    </div>
+    <div class="intro-content">
+      <span class="section-label">ABOUT THE CENTRE</span>
+      <h2>Introducing the Centre</h2>
+      <p>
+        The North East Zonal Biotechnology Centre of Excellence is located at the
+        University of Maiduguri, Maiduguri, Borno State, Nigeria.
+      </p>
+      <p>
+        This section introduces the Centre, its establishment, activities and
+        contribution to biotechnology research.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="page-section alt reveal" id="history">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">OUR HISTORY</span>
+      <h2>Historical Background</h2>
+      <p>The establishment and development of the Centre.</p>
+    </div>
+    <div class="history-content">
+      <article class="director-profile">
+        <div class="director-photo-slot">
+          <img src="/images/Slide3.jpg" alt="Prof. Mustapha B. Abubakar, Serving Director" loading="lazy">
+        </div>
+        <div class="director-details">
+          <span class="director-label">CENTRE LEADERSHIP</span>
+          <h3>Prof. Mustapha B. Abubakar</h3>
+          <p>Serving Director</p>
+        </div>
+      </article>
+      <article class="history-item">
+        <span class="history-year">2003</span>
+        <div>
+          <h3>Establishment of the Centre</h3>
+          <p>The Centre was established in 2003.</p>
+        </div>
+      </article>
+      <article class="history-item">
+        <span class="history-year">2010</span>
+        <div>
+          <h3>STEP-B Funding</h3>
+          <p>STEP-B funding in 2010 marked an important stage in the Centre's development.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="page-section reveal" id="mission-vision">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">OUR DIRECTION</span>
+      <h2>Mission and Vision</h2>
+    </div>
+    <div class="mission-grid">
+      <article class="mission-card">
+        <div class="section-image-slot">
+          <img src="/images/slide4.jpg" alt="Our Mission" loading="lazy">
+        </div>
+        <div class="mission-card-content">
+          <h3>Our Mission</h3>
+          <p>
+            To develop the field of Biotechnology and related research activities
+            in the University and to support the development of the vast
+            bioresource potentials and need orientated Biotechnology research in
+            the North-East Region.
+          </p>
+        </div>
+      </article>
+      <article class="mission-card">
+        <div class="section-image-slot">
+          <img src="/images/slide5.jpg" alt="Our Vision" loading="lazy">
+        </div>
+        <div class="mission-card-content">
+          <h3>Our Vision</h3>
+          <p>
+            The Centre aims to serve as a link and co-ordinating Centre for the
+            various units of the University and the North-East Region in
+            Biotechnology Research and Development.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF DIRECTORY -->
+<section class="staff-section reveal" id="staff">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">OUR PEOPLE</span>
+      <h2>Experienced and Skilled Staff</h2>
+      <p>
+        Our Centre is supported by experienced and skilled
+        personnel committed to biotechnology research,
+        laboratory services, scientific training and innovation.
+      </p>
+    </div>
+
+    @if (staffMembers().length > 0) {
+      <div class="staff-directory-grid">
+        @for (member of staffMembers(); track member.id) {
+          <article class="staff-profile-card">
+            <div class="staff-profile-photo">
+              @if (member.photo_url) {
+                <img
+                  [src]="mediaUrl(member.photo_url)"
+                  [alt]="member.first_name + ' ' + member.last_name"
+                  loading="lazy"
+                >
+              } @else {
+                <span>{{ member.first_name[0] }}{{ member.last_name[0] }}</span>
+              }
+            </div>
+
+            <div class="staff-profile-info">
+              <h3>{{ member.first_name }} {{ member.last_name }}</h3>
+              @if (member.position) {
+                <p class="staff-role">{{ member.position }}</p>
+              }
+              @if (member.department_name) {
+                <span class="staff-dept">{{ member.department_name }}</span>
+              }
+              @if (member.biography) {
+                <p class="staff-bio">{{ member.biography }}</p>
+              }
+              @if (member.email) {
+                <a class="staff-email" [href]="'mailto:' + member.email">
+                  {{ member.email }}
+                </a>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- POSTGRADUATE RESEARCH -->
+<section class="postgraduate-section reveal" id="postgraduate-research">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">ACADEMIC AND RESEARCH SUPPORT</span>
+      <h2>Supporting Postgraduate Research</h2>
+      <p>
+        The Centre supports postgraduate research through access
+        to biotechnology facilities, laboratory techniques,
+        scientific equipment and technical guidance.
+      </p>
+    </div>
+
+    <div class="postgraduate-grid">
+      <div class="image-placeholder">
+        <img src="/images/Slide17.jpg" alt="Sequencing Services" loading="lazy">
+      </div>
+      <div class="image-placeholder">
+        <img src="/images/Slide18.jpg" alt="Advanced Microscopy" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERNAL SUPPORT AND PARTNERSHIPS -->
+<section class="partnership-section reveal" id="partnerships">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">COLLABORATION</span>
+      <h2>Internal Support and Partnerships</h2>
+      <p>
+        Promoting institutional cooperation, shared research
+        resources and partnerships that advance biotechnology
+        research, training and innovation.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CHALLENGES -->
+<section class="challenges-section reveal" id="challenges">
+  <div class="container challenges-grid">
+    <div class="challenges-content">
+      <span class="section-label">AREAS OF CONCERN</span>
+      <h2>Challenges</h2>
+      <p>
+        Funding: Major funding has been from charges for research
+        consumables and bench fees. High cost of reagents and
+        consumables, including high shipping costs. Equipment
+        upgrade, calibration and maintenance. Power supply.
+      </p>
+    </div>
+
+    <div class="challenges-images">
+      <div class="section-image-slot">
+        <img src="/images/Slide10.jpg" alt="Challenges facing the Centre" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>

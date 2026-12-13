@@ -1,0 +1,91 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>Research Projects</h1>
+    <p>Active, planned and completed biotechnology research projects at the Centre.</p>
+  </div>
+</section>
+
+<section class="page-section reveal">
+  <div class="container">
+    @if (loading()) {
+      <p class="center-lead">Loading research projects...</p>
+    } @else if (projects().length === 0) {
+      <p class="center-lead">Research projects will appear here once published.</p>
+    } @else {
+      <div class="research-directory-grid">
+        @for (project of projects(); track project.id) {
+          <article class="research-card">
+            @if (project.cover_image_url) {
+              <div class="research-card-cover">
+                <img [src]="mediaUrl(project.cover_image_url)" [alt]="project.title" loading="lazy">
+              </div>
+            }
+            <div class="research-card-body">
+              <div class="research-badges">
+                <span class="research-status" [class]="project.status">{{ project.status }}</span>
+                @if (project.funding_source) {
+                  <span class="research-funding">{{ project.funding_source }}</span>
+                }
+              </div>
+              <h3>{{ project.title }}</h3>
+              @if (project.summary || project.description) {
+                <p>{{ project.summary || project.description }}</p>
+              }
+              <div class="research-meta">
+                @if (project.lead_staff_name) {
+                  <span>Lead: {{ project.lead_staff_name }}</span>
+                }
+                @if (project.start_date || project.end_date) {
+                  <span>{{ project.start_date || '—' }} – {{ project.end_date || 'Present' }}</span>
+                }
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ACADEMIC PROGRAMMES -->
+<section class="page-section alt reveal" id="programmes">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">ACADEMIC OPPORTUNITIES</span>
+      <h2>M.Sc. in Biotechnology Programme</h2>
+      <p>
+        Highlighting postgraduate academic opportunities in
+        biotechnology and the role of the Centre in supporting
+        advanced research and practical laboratory experience.
+      </p>
+    </div>
+
+    <div class="programmes-grid">
+      <article class="programme-card">
+        <h3>M.Sc. in Biotechnology</h3>
+        <p>
+          A postgraduate programme focused on biotechnology
+          knowledge, research and practical scientific skills.
+        </p>
+      </article>
+
+      <article class="programme-card">
+        <h3>Special Projects</h3>
+        <p>
+          Showcasing special research projects, scientific
+          initiatives and development activities undertaken
+          or supported by the Centre.
+        </p>
+      </article>
+
+      <article class="programme-card">
+        <h3>Future Prospects</h3>
+        <p>
+          Highlighting opportunities for future growth,
+          research expansion, innovation, capacity development
+          and strategic collaboration.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>

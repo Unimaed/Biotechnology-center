@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, timeout } from 'rxjs';
 
 import {
   AdminRole,
@@ -35,6 +35,20 @@ export class AuthService {
     () => this.adminState()?.role ?? null
   );
 
+  readonly isSuperAdmin = computed(
+    () => this.role() === 'centre_director'
+  );
+
+  readonly displayName = computed(() => {
+    const admin = this.adminState();
+    if (!admin) return '';
+    const fullName = [admin.firstName, admin.lastName]
+      .filter(Boolean)
+      .join(' ')
+      .trim();
+    return fullName || admin.email;
+  });
+
   readonly mustChangePassword = computed(
     () => this.adminState()?.mustChangePassword ?? false
   );
@@ -49,7 +63,7 @@ export class AuthService {
         `${API_URL}/auth/login`,
         { email, password },
         { withCredentials: true }
-      )
+      ).pipe(timeout(15000))
     );
 
     if (
@@ -119,7 +133,7 @@ export class AuthService {
           `${API_URL}/auth/refresh`,
           {},
           { withCredentials: true }
-        )
+        ).pipe(timeout(10000))
       );
 
       if (

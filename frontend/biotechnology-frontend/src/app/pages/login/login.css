@@ -88,7 +88,7 @@ input:focus {
 }
 
 small {
-  color: #b42318;
+  color: var(--error-text);
 }
 
 button {
@@ -116,10 +116,10 @@ button:disabled {
 .alert {
   margin: 16px 0;
   padding: 12px;
-  border-left: 4px solid #b42318;
+  border-left: 4px solid var(--error-text);
   border-radius: var(--radius-small);
-  background: #fff1f0;
-  color: #a3261d;
+  background: var(--error-bg);
+  color: var(--error-text-alt);
   font-size: 13px;
 }
 

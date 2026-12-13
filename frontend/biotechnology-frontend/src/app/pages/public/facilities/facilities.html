@@ -1,0 +1,186 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>Facilities &amp; Equipment</h1>
+    <p>Modern laboratories, scientific equipments and infrastructure supporting biotechnology research.</p>
+  </div>
+</section>
+
+<section class="page-section reveal">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">CENTRE INFRASTRUCTURE</span>
+      <h2>Our Facilities</h2>
+    </div>
+
+    @if (loading()) {
+      <p class="center-lead">Loading facilities...</p>
+    } @else if (facilities().length > 0) {
+      <div class="content-grid three">
+        @for (facility of facilities(); track facility.id) {
+          <article class="info-card">
+            @if (facility.image_url) {
+              <div class="section-image-slot" style="margin-bottom:14px;">
+                <img [src]="mediaUrl(facility.image_url)" [alt]="facility.name" loading="lazy">
+              </div>
+            }
+            <h3>{{ facility.name }}</h3>
+            @if (facility.location) {
+              <p class="section-label">{{ facility.location }}</p>
+            }
+            @if (facility.description) {
+              <p>{{ facility.description }}</p>
+            }
+          </article>
+        }
+      </div>
+    } @else {
+
+    }
+  </div>
+</section>
+
+<section class="page-section alt reveal" id="laboratory">
+  <div class="container intro-grid">
+    <div class="intro-content">
+      <span class="section-label">LABORATORY</span>
+      <h2>Plant Tissue Culture Laboratory</h2>
+    </div>
+    <div class="intro-visual">
+      <div class="section-image-slot">
+        <img src="/images/Slide6.jpg" alt="Plant Tissue Culture Laboratory" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="page-section reveal" id="molecular-biology">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">RESEARCH FACILITIES</span>
+      <h2>Molecular Biology Laboratory</h2>
+      <p>
+        The Centre provides molecular biology facilities and technical services to
+        support scientific research, molecular investigations and advanced
+        biotechnology.
+      </p>
+    </div>
+    <div class="molecular-grid">
+      <article class="molecular-card">
+        <div class="image-placeholder"><img src="/images/Slide38.jpg" alt="DNA RNA" loading="lazy"></div>
+        <h3>DNA and RNA Extraction and Quantification</h3>
+        <p>Extraction, isolation and quantification of DNA and RNA for molecular biology research and analysis.</p>
+      </article>
+      <article class="molecular-card">
+        <div class="image-placeholder"><img src="/images/Slide39.jpg" alt="Conventional and Real-Time PCR" loading="lazy"></div>
+        <h3>Conventional and Real-Time PCR</h3>
+        <p>Molecular amplification and analysis using conventional PCR and real-time PCR techniques.</p>
+      </article>
+      <article class="molecular-card">
+        <div class="image-placeholder"><img src="/images/Slide40.jpg" alt="Gel Electrophoresis and Gene Cloning" loading="lazy"></div>
+        <h3>Gel Electrophoresis and Gene Cloning</h3>
+        <p>Molecular separation, analysis and gene cloning techniques supporting biotechnology research.</p>
+      </article>
+      <article class="molecular-card">
+        <div class="image-placeholder"><img src="/images/Slide41.jpg" alt="Sequencing Services" loading="lazy"></div>
+        <h3>Sequencing Services</h3>
+        <p>Sequence-related services supporting molecular characterization and research investigations.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="page-section alt reveal" id="microscopy">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">SCIENTIFIC EQUIPMENT</span>
+      <h2>Basic and Advanced Microscopy Facilities</h2>
+      <p>Microscopy facilities supporting biological observation, sample examination and advanced research activities.</p>
+    </div>
+    <div class="microscopy-grid">
+      <article class="microscopy-card">
+        <div class="image-placeholder"><img src="/images/Slide13.jpg" alt="Basic Microscopy" loading="lazy"></div>
+        <h3>Basic Microscopy</h3>
+        <p>Microscopy facilities for routine observation, examination and biological research.</p>
+      </article>
+      <article class="microscopy-card">
+        <div class="image-placeholder"><img src="/images/Slide42.jpg" alt="Advanced Microscopy" loading="lazy"></div>
+        <h3>Advanced Microscopy</h3>
+        <p>Advanced microscopic facilities supporting detailed biological investigations.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- MICROPROPAGATION PROTOCOLS -->
+<section class="page-section reveal" id="protocols">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">RESEARCH AND DEVELOPMENT</span>
+      <h2>Micropropagation Protocols</h2>
+      <p>Micropropagation protocols developed by the Centre.</p>
+    </div>
+
+    <div class="protocols-grid">
+      <div class="protocols-image">
+        <div class="section-image-slot">
+          <img src="/images/slide7.jpeg" alt="Micropropagation protocols" loading="lazy">
+        </div>
+      </div>
+
+      <div class="protocols-content">
+        <h3>Micropropagation Research</h3>
+        <p>
+          Efficient Micropropagation: Micropropagation and in vitro
+          protocols for promoting optimal growth and development
+          of plant tissues.
+        </p>
+        <p>
+          Mass Propagation Techniques: These protocols enable
+          the mass propagation of various plant species,
+          ensuring a consistent supply of healthy plants.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACACIA SENEGAL RESEARCH -->
+<section class="page-section alt reveal" id="acacia">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">SPECIFIC RESEARCH PROJECT</span>
+      <h2>
+        Developing Micropropagation Protocol for
+        <em>Acacia senegal</em>
+      </h2>
+    </div>
+
+    <div class="acacia-grid">
+      <div class="acacia-image">
+        <div class="section-image-slot">
+          <img src="/images/Slide8.jpg" alt="Acacia senegal research" loading="lazy">
+        </div>
+      </div>
+
+      <div class="acacia-content">
+        <h3>Micropropagation of <em>Acacia senegal</em></h3>
+        <p>
+          Development of Microbial Fertilizer Using Microbiome
+          Unique to Semi-arid and Arid Soils of the North-east
+          to Boost Agriculture and Fight Desertification
+          (NEDC-MCRP-Funded) - 2023-2024.
+        </p>
+        <p>
+          Developing Biofertilizers (Microbial Inoculants) for
+          the Restoration of Degraded Arid Soils in the North-east
+          to Fight Desertification and Boost Agriculture
+          (NRF-funded) 2021-2024.
+        </p>
+
+        <div class="section-image-slot">
+          <img src="/images/Slide9.jpg" alt="Acacia senegal plant" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

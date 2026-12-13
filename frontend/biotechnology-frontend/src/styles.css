@@ -1,21 +1,42 @@
 /* You can add global styles to this file, and also import other style files */
 /* =========================================
    UNIVERSITY OF MAIDUGURI
-   BIOTECHNOLOGY CENTRE COLOUR SYSTEM
+   BIOTECHNOLOGY CENTRE — DYNAMIC DESIGN SYSTEM
+   Single source of truth: every colour, space,
+   radius, shadow, font and layer is a token.
+   Change a token here → the whole site updates.
+   Background colours are preserved 1:1.
 ========================================= */
 
 :root {
-  /* Official logo-inspired colours */
+  /* -------------------------------------
+     BRAND — OFFICIAL LOGO COLOURS
+  ------------------------------------- */
   --primary-blue: #0098DB;
   --primary-blue-dark: #006B9C;
   --primary-blue-light: #E5F5FC;
+  --primary-blue-deep: #0369A1;
+  --primary-blue-soft: #BAE6FD;
+  --primary-blue-pale: #E0F2FE;
+  --primary-blue-tint: #EAF7FF;
+  --primary-blue-tint-2: #E6F4FB;
 
   --university-yellow: #FFF25E;
   --university-yellow-dark: #E6D400;
+  --gold-border: #D6B45A;
 
   --forest-green: #056E4C;
   --forest-green-dark: #04241C;
   --forest-green-light: #E8F4EE;
+  --forest-green-deep: #102D28;
+  --forest-green-footer: #10372F;
+  --forest-green-border: #315044;
+  --forest-green-text: #456455;
+  --forest-green-muted: #91AAA0;
+  --forest-green-nav: #D8E8E0;
+  --forest-green-pale: #C4D7CF;
+  --forest-green-on-dark: #D8E5DF;
+  --forest-green-tint: #F5FBF8;
 
   --charcoal-black: #151613;
   --white: #FFFFFF;
@@ -23,25 +44,134 @@
   /* Supporting colours */
   --torch-red: #E53935;
 
-  /* General interface colours */
-  --page-background: #F7FAFC;
-  --surface-background: #FFFFFF;
-  --border-color: #E2E8F0;
-
+  /* -------------------------------------
+     NEUTRALS / TEXT
+  ------------------------------------- */
   --text-primary: #172B3A;
   --text-secondary: #64748B;
+  --text-slate-800: #1E293B;
+  --text-slate-700: #334155;
+  --text-slate-600: #475569;
+  --text-body: #555555;
+  --text-muted: #666666;
+  --text-dark: #333333;
 
-  /* Interaction */
+  /* -------------------------------------
+     SURFACES & BORDERS (backgrounds)
+  ------------------------------------- */
+  --page-background: #F7FAFC;
+  --surface-background: #FFFFFF;
+  --surface-slate-50: #F8FAFC;
+  --surface-slate-100: #F1F5F9;
+  --light-bg: #F4F8FA;
+  --app-background: #F5F8FA;
+  --placeholder-background: #EDF3F2;
+
+  --border-color: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* -------------------------------------
+     STATUS / FEEDBACK
+  ------------------------------------- */
+  --success-dot: #65D69B;
+  --success-bg: #E8F4EE;
+  --success-border: #C9E5D6;
+  --success-text: #056E4C;
+
+  --warning-bg: #FFF9C4;
+  --warning-text: #695D00;
+  --amber-bg: #FEF3C7;
+  --amber-text: #92400E;
+
+  --danger-bg: #FEF2F2;
+  --danger-border: #FECACA;
+  --danger-border-strong: #FCA5A5;
+  --danger-text: #991B1B;
+  --danger-strong: #B91C1C;
+  --danger-soft: #FEE2E2;
+
+  --error-text: #B42318;
+  --error-text-alt: #A3261D;
+  --error-text-strong: #C62828;
+  --error-bg: #FFF1F0;
+
+  /* -------------------------------------
+     INTERACTION
+  ------------------------------------- */
   --button-primary: var(--primary-blue);
   --button-hover: var(--primary-blue-dark);
 
-  /* Shadows */
+  /* -------------------------------------
+     SPACING SCALE
+  ------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 85px;
+
+  /* -------------------------------------
+     RADIUS SCALE
+  ------------------------------------- */
+  --radius-xs: 4px;
+  --radius-sm: 5px;
+  --radius-md: 6px;
+  --radius-base: 7px;
+  --radius-small: 8px;
+  --radius-10: 10px;
+  --radius-11: 11px;
+  --radius-medium: 12px;
+  --radius-14: 14px;
+  --radius-large: 18px;
+  --radius-20: 20px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* -------------------------------------
+     SHADOWS
+  ------------------------------------- */
+  --shadow-xs: 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 5px 18px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.09);
+  --shadow-xl: 0 12px 28px rgba(0, 0, 0, 0.1);
   --card-shadow: 0 8px 28px rgba(0, 75, 110, 0.08);
 
-  /* Rounded corners */
-  --radius-small: 8px;
-  --radius-medium: 12px;
-  --radius-large: 18px;
+  /* -------------------------------------
+     TYPOGRAPHY
+  ------------------------------------- */
+  --font-sans: Inter, "Segoe UI", Arial, sans-serif;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 36px;
+
+  /* -------------------------------------
+     LAYOUT
+  ------------------------------------- */
+  --container-width: 1200px;
+  --container-wide: 1450px;
+  --header-height: 125px;
+
+  /* -------------------------------------
+     Z-INDEX LAYERS
+  ------------------------------------- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-header: 1000;
+  --z-overlay: 1100;
+  --z-modal: 1200;
 }
 
 /* Global reset */
@@ -57,7 +187,7 @@ body {
 }
 
 body {
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--font-sans);
   background: var(--page-background);
   color: var(--text-primary);
 }
@@ -141,3 +271,4 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
 }
+

@@ -1,0 +1,58 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>Publications</h1>
+    <p>Peer-reviewed articles, conference papers and technical reports from the Centre.</p>
+  </div>
+</section>
+
+<section class="page-section reveal">
+  <div class="container">
+    @if (loading()) {
+      <p class="center-lead">Loading publications...</p>
+    } @else if (publications().length === 0) {
+      <p class="center-lead">Publications will appear here once added.</p>
+    } @else {
+      <div class="publications-list">
+        @for (pub of publications(); track pub.id) {
+          <article class="publication-card">
+            <div class="pub-meta-top">
+              @if (pub.publication_type) {
+                <span class="pub-type">{{ pub.publication_type }}</span>
+              }
+              @if (pub.publication_date) {
+                <span class="pub-date">{{ pub.publication_date }}</span>
+              }
+            </div>
+
+            <h3>{{ pub.title }}</h3>
+
+            @if (pub.authors) {
+              <p class="pub-authors">{{ pub.authors }}</p>
+            }
+
+            @if (pub.journal_or_publisher || pub.doi) {
+              <p class="pub-venue">
+                @if (pub.journal_or_publisher) {
+                  <strong>{{ pub.journal_or_publisher }}</strong>
+                }
+                @if (pub.doi) {
+                  <span> · DOI: {{ pub.doi }}</span>
+                }
+              </p>
+            }
+
+            @if (pub.abstract) {
+              <p class="pub-abstract">{{ pub.abstract }}</p>
+            }
+
+            @if (pub.external_url) {
+              <a class="pub-link" [href]="pub.external_url" target="_blank" rel="noopener noreferrer">
+                Read Publication →
+              </a>
+            }
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -2,6 +2,8 @@ export type AdminRole = 'centre_director' | 'administrator';
 
 export interface AdminUser {
   id: number | string;
+  firstName?: string;
+  lastName?: string;
   email: string;
   role: AdminRole;
   mustChangePassword: boolean;

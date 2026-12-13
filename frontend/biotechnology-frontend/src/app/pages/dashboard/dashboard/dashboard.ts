@@ -1,64 +1,139 @@
+import { Component, OnInit, computed, inject } from '@angular/core';
+import {
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
 
-import { Component, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { AdminRole } from '../../../core/auth/auth.models';
 import { AuthService } from '../../../core/auth/auth.service';
 
-
-interface DashboardModule {
-  title: string;
-  description: string;
+interface SidebarItem {
+  label: string;
   icon: string;
-  status: string;
+  route?: string;
+  exact?: boolean;
+  enabled: boolean;
+  roles?: AdminRole[];
 }
+
+interface SidebarSection {
+  title: string;
+  roles?: AdminRole[];
+  items: SidebarItem[];
+}
+
+const SIDEBAR_CONFIG: SidebarSection[] = [
+  {
+    title: 'MAIN MENU',
+    items: [
+      {
+        label: 'Dashboard Overview',
+        icon: '▦',
+        route: '/dashboard',
+        exact: true,
+        enabled: true,
+      },
+    ],
+  },
+  {
+    title: 'CENTRE MANAGEMENT',
+    items: [
+      {
+        label: 'Staff & Researchers',
+        icon: '👥',
+        route: '/dashboard/staff',
+        enabled: true,
+      },
+      {
+        label: 'UI Images & Gallery',
+        icon: '🖼️',
+        route: '/dashboard/media',
+        enabled: true,
+      },
+      {
+        label: 'Research Projects',
+        icon: '🔬',
+        route: '/dashboard/research',
+        enabled: true,
+      },
+      {
+        label: 'Publications',
+        icon: '📚',
+        route: '/dashboard/publications',
+        enabled: true,
+      },
+      {
+        label: 'News & Updates',
+        icon: '📰',
+        route: '/dashboard/news',
+        enabled: true,
+      },
+      {
+        label: 'Events',
+        icon: '📅',
+        route: '/dashboard/events',
+        enabled: true,
+      },
+      {
+        label: 'Facilities',
+        icon: '🧪',
+        route: '/dashboard/facilities',
+        enabled: true,
+      },
+    ],
+  },
+  {
+    title: 'ADMINISTRATION',
+    roles: ['centre_director'],
+    items: [
+      {
+        label: 'Administrator Accounts',
+        icon: '⚙',
+        route: '/dashboard/administrators',
+        enabled: true,
+        roles: ['centre_director'],
+      },
+      {
+        label: 'Audit Logs',
+        icon: '📋',
+        route: '/dashboard/audit-logs',
+        enabled: true,
+        roles: ['centre_director'],
+      },
+    ],
+  },
+];
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
-export class Dashboard {
+export class Dashboard implements OnInit {
   readonly auth = inject(AuthService);
   private readonly router = inject(Router);
 
-  readonly modules: DashboardModule[] = [
-    {
-      title: 'Research Projects',
-      description: 'Manage biotechnology research projects and activities.',
-      icon: '🔬',
-      status: 'Coming next',
-    },
-    {
-      title: 'Publications',
-      description: 'Manage journals, articles and research publications.',
-      icon: '📚',
-      status: 'Coming next',
-    },
-    {
-      title: 'News & Updates',
-      description: 'Publish centre announcements and research news.',
-      icon: '📰',
-      status: 'Coming next',
-    },
-    {
-      title: 'Events',
-      description: 'Manage conferences, workshops and centre events.',
-      icon: '📅',
-      status: 'Coming next',
-    },
-    {
-      title: 'Staff & Researchers',
-      description: 'Manage centre personnel and researcher profiles.',
-      icon: '👥',
-      status: 'Coming next',
-    },
-    {
-      title: 'Facilities',
-      description: 'Manage laboratories, equipment and centre facilities.',
-      icon: '🧪',
-      status: 'Coming next',
-    },
-  ];
+  readonly sidebarSections = computed<SidebarSection[]>(() => {
+    const currentRole = this.auth.role();
+
+    return SIDEBAR_CONFIG
+      .filter((section) => !section.roles || (!!currentRole && section.roles.includes(currentRole)))
+      .map((section) => ({
+        ...section,
+        items: section.items.filter(
+          (item) => !item.roles || (!!currentRole && item.roles.includes(currentRole)),
+        ),
+      }))
+      .filter((section) => section.items.length > 0);
+  });
+
+  async ngOnInit(): Promise<void> {
+    await this.auth.refreshAdminProfile();
+  }
 
   async logout(): Promise<void> {
     await this.auth.logout();

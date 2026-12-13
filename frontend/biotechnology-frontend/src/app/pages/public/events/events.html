@@ -1,0 +1,43 @@
+<section class="page-banner">
+  <div class="container">
+    <h1>Events</h1>
+    <p>Conferences, workshops, seminars and training programmes at the Centre.</p>
+  </div>
+</section>
+
+<section class="page-section reveal">
+  <div class="container">
+    @if (loading()) {
+      <p class="center-lead">Loading events...</p>
+    } @else if (events().length === 0) {
+      <p class="center-lead">Events will appear here once published.</p>
+    } @else {
+      <div class="events-list">
+        @for (event of events(); track event.id) {
+          <article class="event-card">
+            @if (event.image_url) {
+              <img [src]="mediaUrl(event.image_url)" [alt]="event.title" loading="lazy">
+            }
+            <div class="event-card-body">
+              <div class="event-tags">
+                @if (event.event_type) {
+                  <span class="event-type">{{ event.event_type }}</span>
+                }
+                @if (event.start_date || event.end_date) {
+                  <span class="event-when">{{ event.start_date || '—' }} – {{ event.end_date || '—' }}</span>
+                }
+              </div>
+              <h3>{{ event.title }}</h3>
+              @if (event.location) {
+                <span class="event-when">{{ event.location }}</span>
+              }
+              @if (event.description) {
+                <p class="event-desc">{{ event.description }}</p>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>
