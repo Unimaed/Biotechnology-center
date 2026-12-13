@@ -13,14 +13,13 @@
     </div>
 
     @if (loading()) {
-      <p class="center-lead">Loading facilities...</p>
     } @else if (facilities().length > 0) {
       <div class="content-grid three">
         @for (facility of facilities(); track facility.id) {
           <article class="info-card">
             @if (facility.image_url) {
               <div class="section-image-slot" style="margin-bottom:14px;">
-                <img [src]="mediaUrl(facility.image_url)" [alt]="facility.name" loading="lazy">
+                <img [src]="mediaUrl(facility.image_url)" [alt]="facility.name" loading="lazy" decoding="async">
               </div>
             }
             <h3>{{ facility.name }}</h3>
@@ -47,7 +46,7 @@
     </div>
     <div class="intro-visual">
       <div class="section-image-slot">
-        <img src="/images/Slide6.jpg" alt="Plant Tissue Culture Laboratory" loading="lazy">
+        <img src="/images/Slide6.jpg" alt="Plant Tissue Culture Laboratory" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -66,22 +65,22 @@
     </div>
     <div class="molecular-grid">
       <article class="molecular-card">
-        <div class="image-placeholder"><img src="/images/Slide38.jpg" alt="DNA RNA" loading="lazy"></div>
+        <div class="image-placeholder"><img src="/images/Slide38.jpg" alt="DNA RNA" loading="lazy" decoding="async"></div>
         <h3>DNA and RNA Extraction and Quantification</h3>
         <p>Extraction, isolation and quantification of DNA and RNA for molecular biology research and analysis.</p>
       </article>
       <article class="molecular-card">
-        <div class="image-placeholder"><img src="/images/Slide39.jpg" alt="Conventional and Real-Time PCR" loading="lazy"></div>
+        <div class="image-placeholder"><img src="/images/Slide39.jpg" alt="Conventional and Real-Time PCR" loading="lazy" decoding="async"></div>
         <h3>Conventional and Real-Time PCR</h3>
         <p>Molecular amplification and analysis using conventional PCR and real-time PCR techniques.</p>
       </article>
       <article class="molecular-card">
-        <div class="image-placeholder"><img src="/images/Slide40.jpg" alt="Gel Electrophoresis and Gene Cloning" loading="lazy"></div>
+        <div class="image-placeholder"><img src="/images/Slide40.jpg" alt="Gel Electrophoresis and Gene Cloning" loading="lazy" decoding="async"></div>
         <h3>Gel Electrophoresis and Gene Cloning</h3>
         <p>Molecular separation, analysis and gene cloning techniques supporting biotechnology research.</p>
       </article>
       <article class="molecular-card">
-        <div class="image-placeholder"><img src="/images/Slide41.jpg" alt="Sequencing Services" loading="lazy"></div>
+        <div class="image-placeholder"><img src="/images/Slide41.jpg" alt="Sequencing Services" loading="lazy" decoding="async"></div>
         <h3>Sequencing Services</h3>
         <p>Sequence-related services supporting molecular characterization and research investigations.</p>
       </article>
@@ -98,12 +97,12 @@
     </div>
     <div class="microscopy-grid">
       <article class="microscopy-card">
-        <div class="image-placeholder"><img src="/images/Slide13.jpg" alt="Basic Microscopy" loading="lazy"></div>
+        <div class="image-placeholder"><img src="/images/Slide13.jpg" alt="Basic Microscopy" loading="lazy" decoding="async"></div>
         <h3>Basic Microscopy</h3>
         <p>Microscopy facilities for routine observation, examination and biological research.</p>
       </article>
       <article class="microscopy-card">
-        <div class="image-placeholder"><img src="/images/Slide42.jpg" alt="Advanced Microscopy" loading="lazy"></div>
+        <div class="image-placeholder"><img src="/images/Slide42.jpg" alt="Advanced Microscopy" loading="lazy" decoding="async"></div>
         <h3>Advanced Microscopy</h3>
         <p>Advanced microscopic facilities supporting detailed biological investigations.</p>
       </article>
@@ -123,7 +122,7 @@
     <div class="protocols-grid">
       <div class="protocols-image">
         <div class="section-image-slot">
-          <img src="/images/slide7.jpeg" alt="Micropropagation protocols" loading="lazy">
+          <img src="/images/slide7.jpeg" alt="Micropropagation protocols" loading="lazy" decoding="async">
         </div>
       </div>
 
@@ -158,7 +157,7 @@
     <div class="acacia-grid">
       <div class="acacia-image">
         <div class="section-image-slot">
-          <img src="/images/Slide8.jpg" alt="Acacia senegal research" loading="lazy">
+          <img src="/images/Slide8.jpg" alt="Acacia senegal research" loading="lazy" decoding="async">
         </div>
       </div>
 
@@ -178,7 +177,7 @@
         </p>
 
         <div class="section-image-slot">
-          <img src="/images/Slide9.jpg" alt="Acacia senegal plant" loading="lazy">
+          <img src="/images/Slide9.jpg" alt="Acacia senegal plant" loading="lazy" decoding="async">
         </div>
       </div>
     </div>

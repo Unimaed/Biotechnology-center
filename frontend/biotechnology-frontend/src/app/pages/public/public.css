@@ -555,9 +555,12 @@
   object-fit: cover;
   border: none;
   border-radius: inherit;
-  transition: transform .5s ease, filter .5s ease;
-  margin: 0 auto;
-  max-width: 100%;
+  transition: transform .25s ease;
+  will-change: transform;
+}
+
+.public-site .image-placeholder:hover img {
+  transform: scale(1.03);
 }
 
 .public-site .image-placeholder:hover img {

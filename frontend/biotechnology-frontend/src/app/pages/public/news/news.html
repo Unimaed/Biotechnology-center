@@ -16,7 +16,7 @@
         @for (article of news(); track article.id) {
           <article class="news-card">
             @if (article.image_url) {
-              <img [src]="mediaUrl(article.image_url)" [alt]="article.title" loading="lazy">
+              <img [src]="mediaUrl(article.image_url)" [alt]="article.title" loading="lazy" decoding="async">
             }
             <div class="news-card-body">
               @if (article.published_at) {

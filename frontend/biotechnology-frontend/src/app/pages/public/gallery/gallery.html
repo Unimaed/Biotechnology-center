@@ -19,7 +19,7 @@
     <div class="gallery-grid">
       @for (image of galleryImages(); track image.src) {
         <div class="gallery-item">
-          <img [src]="image.src" [alt]="image.alt" loading="lazy">
+          <img [src]="image.src" [alt]="image.alt" loading="lazy" decoding="async">
         </div>
       }
     </div>
